@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive Study // Subjects AG-X &amp; MA-X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #110d0b;
+      --paper-light: #efe4ce;
+      --paper-mid: #e4d4b7;
+      --paper-edge: #cfb993;
+      --ink-dark: #211b17;
+      --ink-muted: #5a4c40;
+      --ink-accent: #3d2f24;
+      --blood-bright: #9e1118;
+      --blood-deep: #5e060b;
+      --blood-clot: #330205;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 50% 25%, #231a15 0%, #120d0a 60%, #090605 100%);
+      color: var(--ink-dark);
+      font-family: 'EB Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle desk vignette */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 52%, rgba(5, 3, 2, 0.72) 100%);
+      z-index: 30;
+    }
+
+    .desk {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: clamp(20px, 4vw, 52px) clamp(10px, 3vw, 24px) 64px;
+    }
+
+    .folio-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 840px;
+      transform: rotate(-0.35deg);
+      filter: drop-shadow(0 26px 46px rgba(0, 0, 0, 0.78));
+    }
+
+    .folio {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(168, 138, 95, 0.22) 0%, transparent 32%),
+        radial-gradient(circle at 88% 36%, rgba(155, 124, 82, 0.18) 0%, transparent 28%),
+        linear-gradient(172deg, var(--paper-light) 0%, var(--paper-mid) 62%, var(--paper-edge) 100%);
+      padding: clamp(32px, 5.5vw, 58px) clamp(26px, 5.5vw, 60px) clamp(70px, 8vw, 96px);
+      box-shadow:
+        inset 0 0 48px rgba(122, 92, 54, 0.28),
+        inset 0 0 0 1px rgba(110, 82, 48, 0.3);
+      /* Subtle physical sheet edges + clean diagonal blade nick near bottom-right */
+      clip-path: polygon(
+        0% 0.3%, 14% 0%, 34% 0.4%, 58% 0.1%, 82% 0.3%, 100% 0%,
+        99.8% 22%, 100% 48%, 99.6% 74%, 97.6% 84.5%, 99.8% 85.4%, 100% 99.6%,
+        86% 100%, 62% 99.5%, 38% 100%, 16% 99.6%, 0.2% 100%,
+        0% 72%, 0.3% 44%, 0% 18%
+      );
+      overflow: hidden;
+    }
+
+    /* Parchment fiber grain */
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.26;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.45'/%3E%3C/svg%3E");
+      z-index: 2;
+    }
+
+    /* Double-ruled archival border */
+    .folio-border {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(70, 52, 36, 0.25);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .folio-border::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(70, 52, 36, 0.12);
+    }
+
+    .content {
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Header */
+    .doc-header {
+      border-bottom: 2px solid rgba(45, 34, 24, 0.65);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    .doc-kicker {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .doc-title {
+      margin: 0 0 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: #19130f;
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .doc-meta strong {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #2c2119;
+      border-bottom: 1px solid rgba(65, 48, 34, 0.28);
+      padding-bottom: 4px;
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .section-tag {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      line-height: 1.58;
+      text-align: justify;
+    }
+
+    .callout-note {
+      margin: 14px 0 18px;
+      padding: 10px 16px;
+      background: rgba(135, 106, 70, 0.11);
+      border-left: 3px solid rgba(60, 44, 30, 0.55);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: #2f251d;
+    }
+
+    .hand-margin {
+      font-family: 'Caveat', cursive;
+      font-size: 1.18rem;
+      color: #2d2621;
+      line-height: 1.25;
+      margin: 6px 0 14px 14px;
+      padding-left: 12px;
+      border-left: 1px dashed rgba(60, 45, 32, 0.35);
+    }
+
+    /* Graph Cards */
+    .graph-block {
+      margin: 18px 0 24px;
+      padding: 16px 18px 14px;
+      background: rgba(250, 243, 228, 0.45);
+      border: 1px solid rgba(65, 48, 34, 0.32);
+      position: relative;
+    }
+
+    .graph-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .graph-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #221a14;
+    }
+
+    .graph-legend {
+      display: flex;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-orig {
+      width: 18px;
+      height: 0;
+      border-top: 2px dashed #5d4e42;
+    }
+
+    .swatch-clone-a {
+      width: 18px;
+      height: 0;
+      border-top: 2.5px solid #22293a;
+    }
+
+    .swatch-clone-b {
+      width: 18px;
+      height: 0;
+      border-top: 2.5px solid #59161a;
+    }
+
+    .graph-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .graph-caption {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Deteriorating final lines */
+    .final-section {
+      position: relative;
+      margin-top: 24px;
+    }
+
+    .tremor-text {
+      font-family: 'Caveat', cursive;
+      font-size: 1.42rem;
+      line-height: 1.35;
+      color: #1e1612;
+      margin: 14px 0 8px;
+      transform: rotate(-0.6deg);
+    }
+
+    .frantic-line {
+      font-family: 'Reenie Beanie', 'Caveat', cursive;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      color: #18100d;
+      margin: 8px 0;
+      transform: rotate(-1.3deg);
+      letter-spacing: 0.01em;
+    }
+
+    .cutoff-line {
+      display: inline-block;
+      transform: rotate(1.2deg) translateY(3px);
+    }
+
+    /* Progressive Blood Layer (Multiply blend onto beige paper) */
+    .blood-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 12;
+      mix-blend-mode: multiply;
+    }
+
+    /* Thick pooled glossy blood on the bottom-right corner */
+    .blood-pool-top {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    @media (max-width: 620px) {
+      .folio {
+        padding: 26px 18px 66px;
+      }
+      p {
+        text-align: left;
+      }
+      .graph-block {
+        padding: 12px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="desk">
+    <article class="folio-wrap">
+      <section class="folio" aria-label="Archmage Comparative Study Report">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="folio-border" aria-hidden="true"></div>
+
+        <!--
+          SUB-LEVEL IV // ONEIRIC BENCHMARK ARCHIVE
+          NOTE: DO NOT UNSEAL LOWER WAR-DREAM CONTAINMENT WITHOUT ARCHMAGE SIGN-OFF.
+        -->
+
+        <div class="content">
+          <header class="doc-header">
+            <div class="doc-kicker">
+              <span>Regitube Royal Archive &mdash; Sub-Level IV</span>
+              <span>Document Class: Comparative Combat Study</span>
+            </div>
+            <h1 class="doc-title">Parity &amp; Deviation Report: Specimens AG-X and MA-X</h1>
+            <div class="doc-meta">
+              <span><strong>Baseline Source:</strong> Sedated Hyrax Subjects (Achlys Grey &amp; Mr. Aero)</span>
+              <span><strong>Field Telemetry:</strong> East Cell Block Purge</span>
+              <span><strong>Author:</strong> Office of the Royal Archmage</span>
+            </div>
+          </header>
+
+          <!-- SECTION I -->
+          <section class="section">
+            <h2 class="section-heading">
+              <span>I. Methodology &amp; Baseline Acquisition</span>
+              <span class="section-tag">Oneiric War-Dream vs. Live Purge</span>
+            </h2>
+            <p>
+              To determine whether the extracted X-series vessels retained complete operational parity with the mercenaries they were grown from, direct physical testing of the originals was impractical; waking them in the lower cells risked unnecessary disruption. Instead, <strong>Achlys Grey</strong> and <strong>Mr. Aero</strong> were held in deep sedation inside an induced border-war dream. Within that dream, both men remain convinced the Hyrax front is still active, allowing me to measure their natural combat decisions, resource habits, and cognitive output under genuine battlefield stress.
+            </p>
+            <p>
+              Those dream baselines were then set directly against the slaughter in the <strong>East Cell Block</strong>, where <strong>AG-X</strong> and <strong>MA-X</strong> were released to clear the holding rows. Both pairs possess the exact same innate capabilities. Every difference observed below stems from a single variable: the originals still carry human minds.
+            </p>
+          </section>
+
+          <!-- SECTION II: AG-X -->
+          <section class="section">
+            <h2 class="section-heading">
+              <span>II. Specimen AG-X</span>
+              <span class="section-tag">Extracted from Subject: Achlys Grey</span>
+            </h2>
+            <p>
+              <strong>Shared Capabilities:</strong> Full-body liquefaction (allowing rapid evasion and passage through tight structural gaps); complex arm-borne weapon manifestation (contingent on raw metallic or organic material absorbed into the forearm); high-velocity tendril projection from the same limb to bind targets; and rapid physical patching via absorption of spilled blood and cellular tissue.
+            </p>
+            <p>
+              In the war-dream simulation, Achlys Grey utilizes these traits efficiently, yet with unmistakable human restraint. When engaging simulated infantry, he frequently liquefies defensively to preserve posture, rations absorbed metal carefully so as not to overextend his arm mass, and consistently avoids harvesting biomass from downed non-combatants or nearby wounded allies.
+            </p>
+            <p>
+              <strong>AG-X</strong> exhibits no such hesitation. Inside the East Block, it liquefied directly beneath iron cell doors, fired forearm tendrils to pin fleeing inmates against the brickwork, and stripped iron latches, belt buckles, and bone splinters into its arm to assemble heavy serrated weaponry on demand. Minor blunt blows struck by cornered prisoners were erased within seconds as AG-X absorbed blood and loose tissue straight off the flagstones. Identical anatomy—yet stripped of caution, AG-X sustained roughly <strong>22% higher lethal output</strong> over prolonged contact.
+            </p>
+
+            <!-- GRAPH 1: ACHLYS GREY VS AG-X -->
+            <figure class="graph-block">
+              <div class="graph-header">
+                <span class="graph-title">Fig 1A. Combat Efficiency &amp; Biomass Recovery Over Time</span>
+                <div class="graph-legend">
+                  <span class="legend-item"><span class="swatch-orig"></span> Achlys Grey (War Dream)</span>
+                  <span class="legend-item"><span class="swatch-clone-a"></span> AG-X (East Block)</span>
+                </div>
+              </div>
+              <svg class="graph-svg" viewBox="0 0 680 235" role="img" aria-label="Line graph comparing Achlys Grey and AG-X combat efficiency">
+                <!-- Grid lines -->
+                <g stroke="rgba(60,46,34,0.16)" stroke-width="1">
+                  <line x1="65" y1="25" x2="645" y2="25" />
+                  <line x1="65" y1="62" x2="645" y2="62" />
+                  <line x1="65" y1="100" x2="645" y2="100" />
+                  <line x1="65" y1="138" x2="645" y2="138" />
+                  <line x1="65" y1="175" x2="645" y2="175" />
+                  <line x1="181" y1="25" x2="181" y2="190" stroke-dasharray="2,4" />
+                  <line x1="297" y1="25" x2="297" y2="190" stroke-dasharray="2,4" />
+                  <line x1="413" y1="25" x2="413" y2="190" stroke-dasharray="2,4" />
+                  <line x1="529" y1="25" x2="529" y2="190" stroke-dasharray="2,4" />
+                </g>
+
+                <!-- Axes -->
+                <line x1="65" y1="20" x2="65" y2="190" stroke="#2e231a" stroke-width="1.6" />
+                <line x1="65" y1="190" x2="648" y2="190" stroke="#2e231a" stroke-width="1.6" />
+
+                <!-- Y labels -->
+                <g font-family="EB Garamond, serif" font-size="11" fill="#4f4034" text-anchor="end">
+                  <text x="56" y="29">100%</text>
+                  <text x="56" y="66">80%</text>
+                  <text x="56" y="104">60%</text>
+                  <text x="56" y="142">40%</text>
+                  <text x="56" y="179">20%</text>
+                </g>
+
+                <!-- X labels -->
+                <g font-family="EB Garamond, serif" font-size="11" fill="#4f4034" text-anchor="middle">
+                  <text x="65" y="207">0s</text>
+                  <text x="181" y="207">30s</text>
+                  <text x="297" y="207">60s</text>
+                  <text x="413" y="207">90s</text>
+                  <text x="529" y="207">120s</text>
+                  <text x="645" y="207">150s</text>
+                  <text x="355" y="226" font-style="italic" font-size="12">Elapsed Engagement Duration (Seconds)</text>
+                </g>
+
+                <!-- Achlys Grey (War Dream) -->
+                <polyline
+                  fill="none"
+                  stroke="#5d4e42"
+                  stroke-width="2.2"
+                  stroke-dasharray="6,4"
+                  points="65,86 123,68 181,60 239,77 297,85 355,70 413,78 471,88 529,76 587,82 645,79"
+                />
+
+                <!-- AG-X (East Block) -->
+                <polyline
+                  fill="none"
+                  stroke="#22293a"
+                  stroke-width="2.6"
+                  points="65,78 123,54 181,38 239,35 297,41 355,34 413,32 471,35 529,31 587,30 645,29"
+                />
+
+                <!-- Data points -->
+                <g fill="#22293a">
+                  <circle cx="181" cy="38" r="3" />
+                  <circle cx="413" cy="32" r="3" />
+                  <circle cx="645" cy="29" r="3" />
+                </g>
+                <g fill="#5d4e42">
+                  <circle cx="181" cy="60" r="2.8" />
+                  <circle cx="297" cy="85" r="2.8" />
+                  <circle cx="471" cy="88" r="2.8" />
+                </g>
+
+                <!-- Annotations -->
+                <g font-family="Caveat, cursive" font-size="13.5" fill="#252b38">
+                  <text x="190" y="34">cell iron + blood absorbed; arm-blade density peaks</text>
+                  <text x="424" y="48">instant cellular patching</text>
+                </g>
+                <g font-family="Caveat, cursive" font-size="13" fill="#5a4b3f">
+                  <text x="275" y="103">liquefies to evade / conserves arm mass</text>
+                </g>
+              </svg>
+              <figcaption class="graph-caption">
+                Note: Achlys Grey dips near T+60s and T+105s while avoiding non-combatant casualties in the dream simulation; AG-X treats every occupant and iron fixture as fuel.
+              </figcaption>
+            </figure>
+          </section>
+
+          <!-- SECTION III: MA-X (Here is where the mist begins!) -->
+          <section class="section">
+            <h2 class="section-heading">
+              <span>III. Specimen MA-X</span>
+              <span class="section-tag">Extracted from Subject: Mr. Aero</span>
+            </h2>
+            <p>
+              <strong>Shared Capabilities:</strong> Direct materialization of complex machinery, articulated devices, or virtually any physical apparatus from the subject’s orb—with one strict constraint: the resulting construct is only as functional as the user’s mental schematic. If the mind’s picture falters, the object inherits the flaw.
+            </p>
+            <p>
+              In the border-war dream, <strong>Mr. Aero</strong> demonstrated extraordinary versatility during opening skirmishes, conjuring layered clockwork traps and pressurized firing rigs in seconds. Yet as the simulated battle dragged on and artillery or dying men crowded his focus, small cracks appeared in his imagination. Gear teeth slipped under load; repeating springs sheared early; complex housings warped slightly because fear and fatigue blurred his concentration.
+            </p>
+            <p>
+              <strong>MA-X</strong> operates without that vulnerability. Because it is a soulless killer, there is no adrenaline tremor, no anger, and no pity interfering with its mental blueprints. Its orb renders every pinion, tension arm, and locking mechanism at <strong>100% geometric accuracy</strong>, even while targets hammer directly against its casing. Where Mr. Aero must keep his nerve steady to build, MA-X simply outputs perfection.
+            </p>
+
+            <!-- GRAPH 2: MR. AERO VS MA-X -->
+            <figure class="graph-block">
+              <div class="graph-header">
+                <span class="graph-title">Fig 2B. Schematic Fidelity &amp; Output Precision Under Stress</span>
+                <div class="graph-legend">
+                  <span class="legend-item"><span class="swatch-orig"></span> Mr. Aero (War Dream)</span>
+                  <span class="legend-item"><span class="swatch-clone-b"></span> MA-X (East Block)</span>
+                </div>
+              </div>
+              <svg class="graph-svg" viewBox="0 0 680 235" role="img" aria-label="Line graph comparing Mr. Aero and MA-X schematic fidelity">
+                <!-- Grid lines -->
+                <g stroke="rgba(60,46,34,0.16)" stroke-width="1">
+                  <line x1="65" y1="25" x2="645" y2="25" />
+                  <line x1="65" y1="62" x2="645" y2="62" />
+                  <line x1="65" y1="100" x2="645" y2="100" />
+                  <line x1="65" y1="138" x2="645" y2="138" />
+                  <line x1="65" y1="175" x2="645" y2="175" />
+                  <line x1="181" y1="25" x2="181" y2="190" stroke-dasharray="2,4" />
+                  <line x1="297" y1="25" x2="297" y2="190" stroke-dasharray="2,4" />
+                  <line x1="413" y1="25" x2="413" y2="190" stroke-dasharray="2,4" />
+                  <line x1="529" y1="25" x2="529" y2="190" stroke-dasharray="2,4" />
+                </g>
+
+                <!-- Axes -->
+                <line x1="65" y1="20" x2="65" y2="190" stroke="#2e231a" stroke-width="1.6" />
+                <line x1="65" y1="190" x2="648" y2="190" stroke="#2e231a" stroke-width="1.6" />
+
+                <!-- Y labels -->
+                <g font-family="EB Garamond, serif" font-size="11" fill="#4f4034" text-anchor="end">
+                  <text x="56" y="29">100%</text>
+                  <text x="56" y="66">85%</text>
+                  <text x="56" y="104">70%</text>
+                  <text x="56" y="142">55%</text>
+                  <text x="56" y="179">40%</text>
+                </g>
+
+                <!-- X labels -->
+                <g font-family="EB Garamond, serif" font-size="11" fill="#4f4034" text-anchor="middle">
+                  <text x="65" y="207">Low</text>
+                  <text x="181" y="207">Moderate</text>
+                  <text x="297" y="207">Sustained</text>
+                  <text x="413" y="207">Heavy</text>
+                  <text x="529" y="207">Critical</text>
+                  <text x="645" y="207">Overwhelmed</text>
+                  <text x="355" y="226" font-style="italic" font-size="12">Cognitive Pressure &amp; Concurrent Threats</text>
+                </g>
+
+                <!-- MA-X flat 100% line -->
+                <line x1="65" y1="25" x2="645" y2="25" stroke="#59161a" stroke-width="2.8" />
+
+                <!-- Mr. Aero degrading line -->
+                <polyline
+                  fill="none"
+                  stroke="#5d4e42"
+                  stroke-width="2.2"
+                  stroke-dasharray="6,4"
+                  points="65,36 123,41 181,48 239,62 297,75 355,84 413,98 471,106 529,116 587,128 645,134"
+                />
+
+                <g fill="#59161a">
+                  <circle cx="181" cy="25" r="3" />
+                  <circle cx="413" cy="25" r="3" />
+                  <circle cx="645" cy="25" r="3" />
+                </g>
+                <g fill="#5d4e42">
+                  <circle cx="181" cy="48" r="2.8" />
+                  <circle cx="413" cy="98" r="2.8" />
+                  <circle cx="645" cy="134" r="2.8" />
+                </g>
+
+                <g font-family="Caveat, cursive" font-size="13.5" fill="#59161a">
+                  <text x="278" y="42">100.0% unbroken fidelity (no emotional interference)</text>
+                </g>
+                <g font-family="Caveat, cursive" font-size="13" fill="#5a4b3f">
+                  <text x="348" y="122">stress-induced blueprint drift / flawed tolerances</text>
+                </g>
+              </svg>
+              <figcaption class="graph-caption">
+                Note: Identical orb architecture; eliminating human hesitation prevents structural tolerances from slipping during multi-target engagements.
+              </figcaption>
+            </figure>
+          </section>
+
+          <!-- SECTION IV: INTERRUPTED CONCLUSION -->
+          <section class="final-section">
+            <h2 class="section-heading">
+              <span>IV. Preliminary Assessment</span>
+              <span class="section-tag">Pending Remaining Four Vessels</span>
+            </h2>
+            <p>
+              In short, the Hyrax mercenaries were never hindered by lack of power—they were hindered by conscience, fear, and the instinct to hesitate before killing. By hollowing out those traits while preserving the exact abilities of Achlys Grey and Mr. Aero, the X-series has already surpassed the originals in—
+            </p>
+
+            <div class="tremor-text">
+              wait. who unbarred the upper stair&mdash;
+            </div>
+            <div class="frantic-line">
+              what are you doing down here, you’re supposed to be up at the<span class="cutoff-line">&mdash;</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- PROGRESSIVE BLOOD MIST -> HEAVY SPLATTERS -> SMEAR -> CUT-OFF POOL -->
+        <svg class="blood-overlay" viewBox="0 0 840 1350" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="mistWash" cx="76%" cy="84%" r="55%">
+              <stop offset="0%" stop-color="#8d0c13" stop-opacity="0.34" />
+              <stop offset="45%" stop-color="#9e1118" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#9e1118" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="dragSmear" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7c0a10" stop-opacity="0.1" />
+              <stop offset="50%" stop-color="#8a0c14" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#520408" stop-opacity="0.88" />
+            </linearGradient>
+          </defs>
+
+          <!-- Faint mist starting around halfway (~y=640) and growing denser downward -->
+          <rect x="0" y="560" width="840" height="790" fill="url(#mistWash)" />
+
+          <!-- STAGE 1 (~48% - 62%): Very fine mist / pinpoint droplets -->
+          <g fill="#8c0d14" opacity="0.52">
+            <circle cx="672" cy="638" r="1.1" />
+            <circle cx="695" cy="651" r="0.8" />
+            <circle cx="718" cy="644" r="1.4" />
+            <circle cx="742" cy="667" r="0.9" />
+            <circle cx="661" cy="675" r="0.7" />
+            <circle cx="705" cy="686" r="1.5" />
+            <circle cx="764" cy="692" r="1.1" />
+            <circle cx="634" cy="708" r="0.8" />
+            <circle cx="729" cy="712" r="1.2" />
+            <circle cx="786" cy="704" r="1.7" />
+            <circle cx="688" cy="726" r="1.0" />
+            <circle cx="592" cy="738" r="0.7" />
+            <circle cx="751" cy="741" r="1.8" />
+            <circle cx="714" cy="756" r="1.3" />
+          </g>
+
+          <!-- STAGE 2 (~62% - 80%): Denser arterial spray & medium splashes across Fig 2B -->
+          <g fill="#860b12" opacity="0.72">
+            <circle cx="612" cy="788" r="1.6" />
+            <circle cx="658" cy="795" r="2.2" />
+            <circle cx="702" cy="779" r="1.4" />
+            <circle cx="744" cy="806" r="3.1" />
+            <circle cx="778" cy="792" r="2.0" />
+            <circle cx="566" cy="825" r="1.4" />
+            <circle cx="635" cy="834" r="2.6" />
+            <circle cx="685" cy="842" r="1.9" />
+            <circle cx="722" cy="856" r="4.2" />
+            <circle cx="762" cy="838" r="2.8" />
+            <circle cx="798" cy="862" r="3.6" />
+            <circle cx="518" cy="868" r="1.5" />
+            <circle cx="589" cy="882" r="2.4" />
+            <circle cx="668" cy="895" r="3.5" />
+            <circle cx="712" cy="912" r="2.1" />
+            <circle cx="754" cy="901" r="5.1" />
+            <circle cx="808" cy="924" r="4.0" />
+            <circle cx="484" cy="916" r="1.3" />
+            <circle cx="545" cy="938" r="2.8" />
+            <circle cx="624" cy="952" r="4.4" />
+            <circle cx="684" cy="968" r="3.2" />
+            <circle cx="739" cy="958" r="6.2" />
+            <!-- Fine mist satellites -->
+            <circle cx="696" cy="820" r="0.9" />
+            <circle cx="733" cy="829" r="1.0" />
+            <circle cx="647" cy="874" r="1.1" />
+            <circle cx="771" cy="884" r="1.2" />
+            <circle cx="598" cy="918" r="1.0" />
+            <circle cx="655" cy="934" r="1.3" />
+            <circle cx="788" cy="948" r="1.5" />
+          </g>
+
+          <!-- STAGE 3 (~80% - 95%): Heavy splatters, directional streaks & smeared hand-slip -->
+          <g fill="#74080e" opacity="0.86">
+            <path d="M562,994 C575,986 588,998 581,1010 C574,1021 558,1015 556,1004 Z" />
+            <path d="M645,1012 C664,1002 678,1020 666,1034 C654,1044 636,1031 640,1019 Z" />
+            <path d="M726,996 C748,988 765,1012 752,1028 C738,1038 718,1018 722,1004 Z" />
+            <circle cx="458" cy="1008" r="2.1" />
+            <circle cx="498" cy="1032" r="3.8" />
+            <circle cx="534" cy="1056" r="2.6" />
+            <circle cx="604" cy="1044" r="5.2" />
+            <circle cx="692" cy="1058" r="6.8" />
+            <circle cx="785" cy="1038" r="5.8" />
+            <circle cx="422" cy="1078" r="1.8" />
+            <circle cx="476" cy="1096" r="4.5" />
+            <circle cx="556" cy="1104" r="6.4" />
+            <circle cx="628" cy="1092" r="7.5" />
+            <!-- Directional spray tails -->
+            <path d="M680,982 L714,1022 L706,1024 Z" opacity="0.7" />
+            <path d="M608,1022 L652,1068 L644,1072 Z" opacity="0.65" />
+            <path d="M518,1062 L572,1124 L562,1126 Z" opacity="0.58" />
+            <path d="M752,1045 L805,1112 L794,1116 Z" opacity="0.72" />
+          </g>
+
+          <!-- Dragged smear across the final interrupted handwriting -->
+          <path
+            d="M468,1136 C512,1130 572,1152 632,1184 C682,1210 732,1238 784,1274 C762,1282 714,1268 656,1232 C588,1190 508,1164 462,1148 Z"
+            fill="url(#dragSmear)"
+          />
+
+          <!-- Jagged quill/ink skid where hand dropped -->
+          <path
+            d="M524,1194 Q585,1216 642,1252 T748,1318"
+            fill="none"
+            stroke="#2a0709"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            opacity="0.78"
+          />
+        </svg>
+
+        <!-- STAGE 4: Heavy Pooled Blood Spilled Over Bottom-Right Corner -->
+        <svg class="blood-pool-top" viewBox="0 0 840 1350" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="heavyPool" cx="85%" cy="94%" r="42%">
+              <stop offset="0%" stop-color="#300205" stop-opacity="0.98" />
+              <stop offset="48%" stop-color="#61050b" stop-opacity="0.95" />
+              <stop offset="82%" stop-color="#8b0c14" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="#9e1118" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Main irregular soaked blood pool at bottom right -->
+          <path
+            d="M490,1350
+               C498,1314 532,1296 566,1284
+               C596,1272 608,1244 636,1228
+               C664,1212 698,1218 716,1192
+               C734,1166 744,1122 778,1104
+               C802,1090 826,1094 840,1084
+               L840,1350 Z"
+            fill="url(#heavyPool)"
+          />
+
+          <!-- Darker clotted core -->
+          <path
+            d="M612,1350
+               C626,1320 658,1302 692,1286
+               C728,1270 752,1232 786,1206
+               C810,1188 828,1192 840,1182
+               L840,1350 Z"
+            fill="#3b0206"
+            opacity="0.92"
+          />
+
+          <!-- Clean diagonal blade nick stain near the sliced edge -->
+          <path
+            d="M808,1142 L840,1158 L840,1168 L802,1148 Z"
+            fill="#480307"
+            opacity="0.85"
+          />
+
+          <!-- Glossy wet sheen highlight -->
+          <ellipse cx="754" cy="1284" rx="46" ry="14" transform="rotate(-18 754 1284)" fill="#b3242b" opacity="0.22" />
+          <ellipse cx="678" cy="1318" rx="28" ry="8" transform="rotate(-10 678 1318)" fill="#c9363d" opacity="0.16" />
+
+          <!-- Stray thick drops near pool perimeter -->
+          <circle cx="468" cy="1308" r="5.5" fill="#6b070d" opacity="0.92" />
+          <circle cx="518" cy="1264" r="4.2" fill="#780910" opacity="0.88" />
+          <circle cx="574" cy="1238" r="3.6" fill="#7d0a11" opacity="0.85" />
+          <circle cx="672" cy="1168" r="4.8" fill="#780910" opacity="0.88" />
+          <circle cx="718" cy="1136" r="3.4" fill="#820b12" opacity="0.82" />
+        </svg>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
